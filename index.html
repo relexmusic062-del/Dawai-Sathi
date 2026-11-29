@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dawai Sathi - Multi-Language Voice Medicine Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="logo-icon">💊</span>
+        <div>
+          <h1 id="uiTitle">Dawai Sathi</h1>
+          <p class="subtitle" id="uiSubtitle">Voice Medicine Helper</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="help-btn" id="uiGuideBtn" onclick="openHelpModal()">❓ Guide</button>
+        <select id="langSelect" class="lang-select" onchange="setLanguage(this.value)" aria-label="Select Language">
+          <option value="hi-IN">हिंदी (Hindi)</option>
+          <option value="en-IN">English</option>
+          <option value="ta-IN">தமிழ் (Tamil)</option>
+          <option value="ml-IN">മലയാളം (Malayalam)</option>
+          <option value="mr-IN">मराठी (Marathi)</option>
+          <option value="gu-IN">ગુજરાતી (Gujarati)</option>
+          <option value="bn-IN">বাংলা (Bengali)</option>
+          <option value="te-IN">తెలుగు (Telugu)</option>
+          <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+          <option value="pa-IN">ਪੰਜਾਬੀ (Punjabi)</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Wake Word / Nickname Bar -->
+    <section class="wake-bar">
+      <div class="wake-info">
+        <label for="nicknameInput" id="uiNicknameLabel">App Nickname:</label>
+        <div class="nickname-row">
+          <input type="text" id="nicknameInput" value="Sathi" placeholder="Sathi" />
+          <button id="saveNicknameBtn" onclick="saveNickname()">Set</button>
+        </div>
+      </div>
+      <button id="handsFreeBtn" class="handsfree-btn" onclick="toggleHandsFree()">
+        🎧 Hands-Free: OFF
+      </button>
+    </section>
+
+    <!-- Voice Status Display -->
+    <section class="status-card" id="statusCard">
+      <div class="status-badge" id="statusBadge">Ready</div>
+      <p class="assistant-speech" id="assistantSpeech"></p>
+      <p class="user-transcript" id="userTranscript"></p>
+    </section>
+
+    <!-- Giant Voice & Camera Controls -->
+    <section class="controls-section">
+      <button id="micBtn" class="giant-mic-btn" onclick="startVoiceInput()">
+        <span class="mic-icon">🎤</span>
+        <span class="mic-label" id="micLabel">Boliye</span>
+      </button>
+
+      <div class="secondary-controls">
+        <label for="pillPhotoInput" class="camera-btn" id="uiPhotoBtn">
+          📷 Dawai ki Photo
+        </label>
+        <input type="file" id="pillPhotoInput" accept="image/*" capture="environment" hidden onchange="handlePhotoUpload(event)" />
+
+        <button class="ask-btn" id="uiAskBtn" onclick="speakSchedule()">
+          🔊 Aaj ki Dawai
+        </button>
+      </div>
+
+      <div id="photoPreviewBox" class="photo-preview hidden">
+        <img id="photoPreviewImg" src="" alt="Pill preview" />
+        <span id="uiPhotoAttached">Photo attached</span>
+        <button onclick="clearPhoto()">✕</button>
+      </div>
+    </section>
+
+    <!-- Help / How It Works Modal -->
+    <div id="helpModal" class="alert-modal hidden">
+      <div class="alert-box help-box">
+        <h2 id="uiHelpTitle">💊 How It Works</h2>
+        <p class="help-desc" id="uiHelpDesc"></p>
+        <ul class="help-steps" id="uiHelpSteps"></ul>
+        <div class="alert-actions">
+          <button class="btn-taken" id="uiHelpAudioBtn" onclick="speakHelpGuide()">🔊 Audio Guide</button>
+          <button class="btn-snooze" id="uiHelpCloseBtn" onclick="closeHelpModal()">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Reminder Alert Modal -->
+    <div id="alertModal" class="alert-modal hidden">
+      <div class="alert-box">
+        <div class="alert-icon">🔔</div>
+        <h2 id="alertTitle">Medicine Time!</h2>
+        <img id="alertPhoto" class="alert-photo hidden" src="" alt="Medicine strip" />
+        <p id="alertDetails"></p>
+        <p class="repeat-note" id="alertRepeatNote"></p>
+        <div class="alert-actions">
+          <button class="btn-taken" id="uiBtnTaken" onclick="markAlertTaken()">✅ Taken</button>
+          <button class="btn-snooze" id="uiBtnSnooze" onclick="snoozeAlert()">⏰ Later (5 min)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Saved Medicines List -->
+    <section class="schedule-section">
+      <div class="section-header">
+        <h2 id="uiScheduleTitle">Today's Schedule</h2>
+        <button class="demo-btn" id="uiDemoBtn" onclick="triggerDemoAlert()">▶ Test Alarm</button>
+      </div>
+      <div id="medicineList" class="medicine-list"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

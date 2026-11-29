@@ -1,0 +1,5 @@
+services:
+  dawai-sathi:
+    build: .
+    ports:
+      - "3000:80"
